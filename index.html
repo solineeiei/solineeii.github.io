@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gide Heartopia - คู่มือตกปลา</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&amp;family=Prompt:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Kanit', 'Prompt', sans-serif;
+    }
+    .fish-card {
+      transition: all 0.3s ease;
+    }
+    .fish-card:hover {
+      transform: translateY(-4px);
+    }
+    .search-input:focus {
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0ea5e9 100%);
+    }
+    .wave-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+      background-position: bottom;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    /* Scrollbar styling for suggestions */
+    #search-suggestions::-webkit-scrollbar {
+      width: 6px;
+    }
+    #search-suggestions::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+    #search-suggestions::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    #search-suggestions::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes bubble {
+      0% { transform: translateY(100%) scale(0); opacity: 0; }
+      50% { opacity: 0.6; }
+      100% { transform: translateY(-100%) scale(1); opacity: 0; }
+    }
+    .bubble {
+      animation: bubble 4s ease-in-out infinite;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto"><div id="search-page" class="min-h-full gradient-bg wave-pattern relative"><div class="absolute inset-0 overflow-hidden pointer-events-none">
+     <div class="bubble absolute w-4 h-4 bg-white/20 rounded-full left-[10%] top-[20%]" style="animation-delay: 0s;"></div>
+     <div class="bubble absolute w-6 h-6 bg-white/15 rounded-full left-[25%] top-[40%]" style="animation-delay: 1s;"></div>
+     <div class="bubble absolute w-3 h-3 bg-white/25 rounded-full left-[70%] top-[30%]" style="animation-delay: 2s;"></div>
+     <div class="bubble absolute w-5 h-5 bg-white/20 rounded-full left-[85%] top-[50%]" style="animation-delay: 0.5s;"></div>
+     <div class="bubble absolute w-4 h-4 bg-white/15 rounded-full left-[50%] top-[60%]" style="animation-delay: 1.5s;"></div>
+    </div>
+    <div class="relative z-10 flex flex-col items-center justify-center min-h-full px-4 py-12"><div class="text-center mb-10">
+      <div class="float-animation mb-6">
+       <svg width="120" height="120" viewbox="0 0 120 120" class="mx-auto drop-shadow-2xl"><defs>
+         <lineargradient id="fishGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#fbbf24" />
+          <stop offset="100%" style="stop-color:#f59e0b" />
+         </lineargradient>
+        </defs> <circle cx="60" cy="60" r="55" fill="white" opacity="0.2" /> <path d="M85 60c0 0-15 20-35 20s-30-10-30-20 10-20 30-20 35 20 35 20z" fill="url(#fishGrad)" /> <circle cx="35" cy="55" r="5" fill="#1e3a5f" /> <circle cx="37" cy="53" r="2" fill="white" /> <path d="M15 60c-8-8-8-15 0-20 0 8 5 15 0 20z" fill="url(#fishGrad)" /> <path d="M55 45c5-3 10-3 15 0" stroke="#1e3a5f" stroke-width="2" fill="none" stroke-linecap="round" />
+       </svg>
+      </div>
+      <h1 id="site-title" class="text-5xl md:text-6xl font-bold text-white mb-3 drop-shadow-lg">Gide Heartopia</h1>
+      <p class="text-xl text-sky-100 font-light">คู่มือตกปลาฉบับสมบูรณ์ 🎣</p>
+     </div><div class="w-full max-w-2xl">
+      <div class="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl p-8">
+       <div class="relative">
+        <input type="text" id="search-input" class="search-input w-full px-6 py-4 pl-14 text-lg border-2 border-sky-200 rounded-2xl focus:outline-none focus:border-sky-400 transition-all bg-sky-50/50" placeholder="พิมพ์ชื่อปลาที่ต้องการค้นหา..." autocomplete="off">
+        <svg class="absolute left-5 top-1/2 transform -translate-y-1/2 w-6 h-6 text-sky-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        
+        <div id="search-suggestions" class="hidden absolute w-full bg-white rounded-xl shadow-xl mt-2 z-50 max-h-60 overflow-y-auto border border-sky-100">
+          </div>
+
+       </div><button id="search-btn" class="w-full mt-5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-semibold py-4 px-8 rounded-2xl text-lg transition-all transform hover:scale-[1.02] active:scale-[0.98] shadow-lg hover:shadow-xl flex items-center justify-center gap-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg> ค้นหาปลา </button> <div class="mt-6">
+        <p class="text-sm text-gray-500 mb-3 text-center">🔥 สถานที่ยอดนิยม:</p>
+        <div class="flex flex-wrap gap-2 justify-center"><button class="location-tag px-4 py-2 bg-sky-100 hover:bg-sky-200 text-sky-700 rounded-full text-sm transition-all" data-location="ทะเลสาบทุ่งหญ้า">🌿 ทะเลสาบทุ่งหญ้า</button> <button class="location-tag px-4 py-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-700 rounded-full text-sm transition-all" data-location="ทะเลวาฬ">🐋 ทะเลวาฬ</button> <button class="location-tag px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-700 rounded-full text-sm transition-all" data-location="ทะเลสาบภูเขาออนเซ็น">♨️ ออนเซ็น</button> <button class="location-tag px-4 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 rounded-full text-sm transition-all" data-location="ขึ้นเรือตกปลาทะเล">🚢 ตกปลาทะเล</button>
+        </div>
+       </div>
+      </div><div class="mt-8 flex justify-center gap-8 text-white/80">
+       <div class="text-center">
+        <p class="text-3xl font-bold text-white" id="total-fish">62</p>
+        <p class="text-sm">ชนิดปลา</p>
+       </div>
+       <div class="text-center">
+        <p class="text-3xl font-bold text-white" id="total-locations">14</p>
+        <p class="text-sm">สถานที่</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><div id="results-page" class="min-h-full bg-gradient-to-br from-slate-50 to-sky-50 hidden"><header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-20">
+     <div class="max-w-6xl mx-auto px-4 py-4">
+      <div class="flex items-center gap-4"><button id="back-btn" class="p-2 hover:bg-sky-100 rounded-xl transition-all group">
+        <svg class="w-6 h-6 text-sky-600 group-hover:text-sky-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg></button>
+       <div class="flex-1">
+        <div class="relative"><input type="text" id="result-search-input" class="w-full px-4 py-2 pl-10 border border-sky-200 rounded-xl focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-100 transition-all text-sm" placeholder="ค้นหาเพิ่มเติม...">
+         <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+         </svg>
+        </div>
+       </div>
+       <div class="flex items-center gap-2 text-sky-600">
+        <svg width="32" height="32" viewbox="0 0 120 120"><path d="M85 60c0 0-15 20-35 20s-30-10-30-20 10-20 30-20 35 20 35 20z" fill="#0ea5e9" /> <circle cx="35" cy="55" r="5" fill="#1e3a5f" /> <path d="M15 60c-8-8-8-15 0-20 0 8 5 15 0 20z" fill="#0ea5e9" />
+        </svg><span class="font-semibold hidden sm:block">Heartopia</span>
+       </div>
+      </div>
+     </div>
+    </header><main class="max-w-6xl mx-auto px-4 py-6"><div id="search-summary" class="mb-6">
+      <h2 class="text-2xl font-bold text-gray-800 mb-2">ผลการค้นหา</h2>
+      <p id="result-count" class="text-gray-500"></p>
+     </div><div class="mb-6 flex flex-wrap gap-2"><button class="filter-btn active px-4 py-2 bg-sky-500 text-white rounded-xl text-sm font-medium transition-all" data-filter="all">ทั้งหมด</button> <button class="filter-btn px-4 py-2 bg-white text-gray-600 hover:bg-sky-100 rounded-xl text-sm font-medium transition-all border" data-filter="sunny">☀️ แดด</button> <button class="filter-btn px-4 py-2 bg-white text-gray-600 hover:bg-sky-100 rounded-xl text-sm font-medium transition-all border" data-filter="snow">🌨️ หิมะ</button> <button class="filter-btn px-4 py-2 bg-white text-gray-600 hover:bg-sky-100 rounded-xl text-sm font-medium transition-all border" data-filter="rainbow">🌈 รุ้ง</button>
+     </div><div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div><div id="no-results" class="hidden text-center py-16">
+      <div class="text-6xl mb-4">
+       🐟
+      </div>
+      <h3 class="text-xl font-semibold text-gray-700 mb-2">ไม่พบปลาที่ค้นหา</h3>
+      <p class="text-gray-500">ลองค้นหาด้วยคำอื่น หรือเลือกจากสถานที่</p>
+     </div>
+    </main>
+   </div>
+  </div>
+  <script>
+    // Fish Data
+    const fishData = [
+      // ทะเลสาบทุ่งหญ้า
+      { name: "European smelt", location: "ทะเลสาบทุ่งหญ้า", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Butterfly koi", location: "ทะเลสาบทุ่งหญ้า", time: "ทุกเวลา", weather: ["🌨️", "🌈"] },
+      { name: "Trout", location: "ทะเลสาบทุ่งหญ้า", time: "18:00-6:00", weather: ["☀️", "🌈"] },
+      { name: "Goldfish", location: "ทะเลสาบทุ่งหญ้า", time: "6:00-00:00", weather: ["🌨️", "🌈"] },
+      
+      // ทะเลวาฬ
+      { name: "Horse mackerel", location: "ทะเลวาฬ", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Seahorse", location: "ทะเลวาฬ", time: "00:00-18:00", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Atlantic salmon", location: "ทะเลวาฬ", time: "12:00-6:00", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Atlantic mackerel", location: "ทะเลวาฬ", time: "12:00-00:00", weather: ["ทุกสภาพอากาศ"] },
+      { name: "King crab", location: "ทะเลวาฬ", time: "6:00-00:00", weather: ["🌈"] },
+      
+      // แม่น้ำแสงสนธยา
+      { name: "Streber", location: "แม่น้ำแสงสนธยา", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Freshwater benny", location: "แม่น้ำแสงสนธยา", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Common carp", location: "แม่น้ำแสงสนธยา", time: "12:00-00:00", weather: ["☀️", "🌈"] },
+      
+      // ทะเลเก่า
+      { name: "Sea stickleback", location: "ทะเลเก่า", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Clownfish", location: "ทะเลเก่า", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Puffer fish", location: "ทะเลเก่า", time: "12:00-00:00", weather: ["ทุกสภาพอากาศ"] },
+      { name: "European plaice", location: "ทะเลเก่า", time: "18:00-6:00", weather: ["ทุกสภาพอากาศ"] },
+      { name: "European eel", location: "ทะเลเก่า", time: "6:00-00:00", weather: ["🌈"] },
+      
+      // ทะเลสาบภูเขาออนเซ็น
+      { name: "Common white fish", location: "ทะเลสาบภูเขาออนเซ็น", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Ruffe", location: "ทะเลสาบภูเขาออนเซ็น", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Sculpin", location: "ทะเลสาบภูเขาออนเซ็น", time: "12:00-00:00", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Tadpole", location: "ทะเลสาบภูเขาออนเซ็น", time: "ทุกเวลา", weather: ["🌨️", "🌈"] },
+      
+      // ทะเลสาบในป่า
+      { name: "Tench", location: "ทะเลสาบในป่า", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Mud sunfish", location: "ทะเลสาบในป่า", time: "06:00-00:00", weather: ["ทุกสภาพอากาศ"] },
+      { name: "European crayfish", location: "ทะเลสาบในป่า", time: "18:00-12:00", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Largemouth bass", location: "ทะเลสาบในป่า", time: "ทุกเวลา", weather: ["☀️", "🌈"] },
+      { name: "Large Pearl mussel", location: "ทะเลสาบในป่า", time: "ทุกเวลา", weather: ["🌈"] },
+      { name: "Blue European crayfish", location: "ทะเลสาบในป่า", time: "18:00-6:00", weather: ["ทุกสภาพอากาศ"] },
+      
+      // แม่น้ำตื้น
+      { name: "Common barbel", location: "แม่น้ำตื้น", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Three-Spined Stickleback", location: "แม่น้ำตื้น", time: "ทุกเวลา", weather: ["🌨️", "🌈"] },
+      
+      // แม่น้ำ
+      { name: "European perch", location: "แม่น้ำ", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Oriental shrimp", location: "แม่น้ำ", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Blue sparkle", location: "แม่น้ำ", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      
+      // ทะเลตะวันออก
+      { name: "Common shrimp", location: "ทะเลตะวันออก", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Hermit crab", location: "ทะเลตะวันออก", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Goby", location: "ทะเลตะวันออก", time: "6:00-18:00", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Tub gurnard", location: "ทะเลตะวันออก", time: "ทุกเวลา", weather: ["🌈"] },
+      { name: "Haddock", location: "ทะเลตะวันออก", time: "ทุกเวลา", weather: ["☀️", "🌈"] },
+      
+      // แม่น้ำใหญ่
+      { name: "Spined loach", location: "แม่น้ำใหญ่", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Zender", location: "แม่น้ำใหญ่", time: "ทุกเวลา", weather: ["☀️", "🌈"] },
+      { name: "Red-Bellied Piranha", location: "แม่น้ำใหญ่", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      
+      // ทะเลสายลม
+      { name: "Beltfish", location: "ทะเลสายลม", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "False scad", location: "ทะเลสายลม", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Atlantic pygmy Octopus", location: "ทะเลสายลม", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "European lobster", location: "ทะเลสายลม", time: "18:00-6:00", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Blackspot seabream", location: "ทะเลสายลม", time: "18:00-6:00", weather: ["🌨️", "🌈"] },
+      
+      // แม่น้ำเงียบสงบ
+      { name: "Minnow", location: "แม่น้ำเงียบสงบ", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Burbot", location: "แม่น้ำเงียบสงบ", time: "12:00-00:00", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Chum salmon", location: "แม่น้ำเงียบสงบ", time: "ทุกเวลา", weather: ["🌈"] },
+      
+      // ทะเลสาบชานเมือง
+      { name: "Schneider", location: "ทะเลสาบชานเมือง", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Crucian carp", location: "ทะเลสาบชานเมือง", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Stone loach", location: "ทะเลสาบชานเมือง", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Mussel", location: "ทะเลสาบชานเมือง", time: "ทุกเวลา", weather: ["🌨️", "🌈"] },
+      { name: "River carp", location: "ทะเลสาบชานเมือง", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "European flying squid", location: "ทะเลสาบชานเมือง", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Grayling", location: "ทะเลสาบชานเมือง", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Killifish", location: "ทะเลสาบชานเมือง", time: "12:00-6:00", weather: ["☀️", "🌈"] },
+      { name: "European mudminnow", location: "ทะเลสาบชานเมือง", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      
+      // ขึ้นเรือตกปลาทะเล
+      { name: "Striped red mullet", location: "ขึ้นเรือตกปลาทะเล", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Anglerfish", location: "ขึ้นเรือตกปลาทะเล", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "False scad", location: "ขึ้นเรือตกปลาทะเล", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "European flying squid", location: "ขึ้นเรือตกปลาทะเล", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Cat shark", location: "ขึ้นเรือตกปลาทะเล", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Golden king crab", location: "ขึ้นเรือตกปลาทะเล", time: "ทุกเวลา", weather: ["☀️", "🌈"] },
+      { name: "Catfish", location: "ขึ้นเรือตกปลาทะเล", time: "6:00-18:00", weather: ["ทุกสภาพอากาศ"] },
+      
+      // ทะเลสาบ
+      { name: "Sea bass", location: "ทะเลสาบ", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Sardine", location: "ทะเลสาบ", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Skipjack tuna", location: "ทะเลสาบ", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Common chub", location: "ทะเลสาบ", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Common black sea bream", location: "ทะเลสาบ", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Rabbit fish", location: "ทะเลสาบ", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] },
+      { name: "Edible frog", location: "ทะเลสาบ", time: "ทุกเวลา", weather: ["ทุกสภาพอากาศ"] }
+    ];
+
+    const locationIcons = {
+      "ทะเลสาบทุ่งหญ้า": "🌿",
+      "ทะเลวาฬ": "🐋",
+      "แม่น้ำแสงสนธยา": "🌅",
+      "ทะเลเก่า": "⚓",
+      "ทะเลสาบภูเขาออนเซ็น": "♨️",
+      "ทะเลสาบในป่า": "🌲",
+      "แม่น้ำตื้น": "💧",
+      "แม่น้ำ": "🏞️",
+      "ทะเลตะวันออก": "🌊",
+      "แม่น้ำใหญ่": "🌊",
+      "ทะเลสายลม": "💨",
+      "แม่น้ำเงียบสงบ": "🍃",
+      "ทะเลสาบชานเมือง": "🏘️",
+      "ขึ้นเรือตกปลาทะเล": "🚢",
+      "ทะเลสาบ": "🏝️"
+    };
+
+    const locationColors = {
+      "ทะเลสาบทุ่งหญ้า": "from-emerald-400 to-green-500",
+      "ทะเลวาฬ": "from-blue-400 to-indigo-500",
+      "แม่น้ำแสงสนธยา": "from-orange-400 to-pink-500",
+      "ทะเลเก่า": "from-slate-400 to-slate-600",
+      "ทะเลสาบภูเขาออนเซ็น": "from-rose-400 to-red-500",
+      "ทะเลสาบในป่า": "from-green-500 to-emerald-600",
+      "แม่น้ำตื้น": "from-cyan-400 to-sky-500",
+      "แม่น้ำ": "from-sky-400 to-blue-500",
+      "ทะเลตะวันออก": "from-blue-500 to-purple-500",
+      "แม่น้ำใหญ่": "from-teal-400 to-cyan-500",
+      "ทะเลสายลม": "from-purple-400 to-indigo-500",
+      "แม่น้ำเงียบสงบ": "from-emerald-300 to-teal-400",
+      "ทะเลสาบชานเมือง": "from-amber-400 to-orange-500",
+      "ขึ้นเรือตกปลาทะเล": "from-indigo-500 to-purple-600",
+      "ทะเลสาบ": "from-sky-400 to-cyan-500"
+    };
+
+    // Default config
+    const defaultConfig = {
+      site_title: "Gide Heartopia",
+      search_placeholder: "พิมพ์ชื่อปลาที่ต้องการค้นหา...",
+      background_color: "#0c4a6e",
+      card_color: "#ffffff",
+      text_color: "#1e3a5f",
+      primary_action_color: "#0ea5e9",
+      secondary_action_color: "#0369a1"
+    };
+
+    let currentFilter = 'all';
+    let currentResults = [];
+
+    // DOM Elements
+    const searchPage = document.getElementById('search-page');
+    const resultsPage = document.getElementById('results-page');
+    const searchInput = document.getElementById('search-input');
+    const searchBtn = document.getElementById('search-btn');
+    const resultSearchInput = document.getElementById('result-search-input');
+    const backBtn = document.getElementById('back-btn');
+    const resultsGrid = document.getElementById('results-grid');
+    const noResults = document.getElementById('no-results');
+    const resultCount = document.getElementById('result-count');
+    const siteTitle = document.getElementById('site-title');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const locationTags = document.querySelectorAll('.location-tag');
+    const suggestionsBox = document.getElementById('search-suggestions');
+
+    // Search function
+    function searchFish(query) {
+      if (!query.trim()) {
+        return fishData;
+      }
+      const lowerQuery = query.toLowerCase().trim();
+      return fishData.filter(fish => 
+        fish.name.toLowerCase().includes(lowerQuery) ||
+        fish.location.toLowerCase().includes(lowerQuery)
+      );
+    }
+
+    // Filter function
+    function filterResults(results, filter) {
+      if (filter === 'all') return results;
+      
+      return results.filter(fish => {
+        if (filter === 'sunny') return fish.weather.includes('☀️');
+        if (filter === 'snow') return fish.weather.includes('🌨️');
+        if (filter === 'rainbow') return fish.weather.includes('🌈');
+        return true;
+      });
+    }
+
+    // Create fish card
+    function createFishCard(fish) {
+      const icon = locationIcons[fish.location] || "🐟";
+      const gradient = locationColors[fish.location] || "from-sky-400 to-blue-500";
+      const weatherDisplay = fish.weather.join(' ');
+      
+      return `
+        <div class="fish-card bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl">
+          <div class="bg-gradient-to-r ${gradient} p-4 text-white">
+            <div class="flex items-center justify-between">
+              <span class="text-3xl">${icon}</span>
+              <span class="text-xs bg-white/20 px-3 py-1 rounded-full backdrop-blur-sm">${fish.location}</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg text-gray-800 mb-3">${fish.name}</h3>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 text-sm">
+                <span class="w-8 h-8 bg-sky-100 rounded-lg flex items-center justify-center">🕐</span>
+                <span class="text-gray-600">${fish.time}</span>
+              </div>
+              <div class="flex items-center gap-2 text-sm">
+                <span class="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center">🌤️</span>
+                <span class="text-gray-600">${weatherDisplay}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Display results
+    function displayResults(results) {
+      currentResults = results;
+      const filtered = filterResults(results, currentFilter);
+      
+      if (filtered.length === 0) {
+        resultsGrid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        resultCount.textContent = 'ไม่พบผลลัพธ์';
+      } else {
+        noResults.classList.add('hidden');
+        resultsGrid.innerHTML = filtered.map(createFishCard).join('');
+        resultCount.textContent = `พบ ${filtered.length} รายการ`;
+      }
+    }
+
+    // Show results page
+    function showResults(query) {
+      const results = searchFish(query);
+      displayResults(results);
+      searchPage.classList.add('hidden');
+      resultsPage.classList.remove('hidden');
+      resultSearchInput.value = query;
+    }
+
+    // Show search page
+    function showSearch() {
+      resultsPage.classList.add('hidden');
+      searchPage.classList.remove('hidden');
+      currentFilter = 'all';
+      updateFilterButtons();
+      suggestionsBox.classList.add('hidden');
+    }
+
+    // Update filter buttons
+    function updateFilterButtons() {
+      filterBtns.forEach(btn => {
+        if (btn.dataset.filter === currentFilter) {
+          btn.classList.add('active', 'bg-sky-500', 'text-white');
+          btn.classList.remove('bg-white', 'text-gray-600');
+        } else {
+          btn.classList.remove('active', 'bg-sky-500', 'text-white');
+          btn.classList.add('bg-white', 'text-gray-600');
+        }
+      });
+    }
+
+    // Event listeners
+    searchBtn.addEventListener('click', () => {
+      showResults(searchInput.value);
+    });
+
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        showResults(searchInput.value);
+      }
+    });
+
+    resultSearchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        const results = searchFish(resultSearchInput.value);
+        displayResults(results);
+      }
+    });
+
+    backBtn.addEventListener('click', showSearch);
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        updateFilterButtons();
+        displayResults(currentResults);
+      });
+    });
+
+    locationTags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        const location = tag.dataset.location;
+        searchInput.value = location;
+        showResults(location);
+      });
+    });
+
+    // Update stats
+    const uniqueLocations = [...new Set(fishData.map(f => f.location))];
+    document.getElementById('total-fish').textContent = fishData.length;
+    document.getElementById('total-locations').textContent = uniqueLocations.length;
+
+    // --- ส่วนที่เพิ่มใหม่: ระบบ Search Suggestions ---
+    function initSuggestions() {
+      const allLocations = [...new Set(fishData.map(f => f.location))].sort();
+      suggestionsBox.innerHTML = '';
+      
+      const header = document.createElement('div');
+      header.className = 'px-4 py-2 text-xs font-semibold text-gray-400 bg-gray-50 uppercase tracking-wider sticky top-0';
+      header.textContent = '📍 เลือกสถานที่ตกปลา';
+      suggestionsBox.appendChild(header);
+
+      allLocations.forEach(loc => {
+        const item = document.createElement('div');
+        const icon = locationIcons[loc] || "🐟";
+        
+        item.className = 'px-4 py-3 hover:bg-sky-50 cursor-pointer flex items-center gap-3 transition-colors border-b border-gray-50 last:border-0 text-gray-700';
+        item.innerHTML = `<span class="text-xl">${icon}</span> <span class="font-medium">${loc}</span>`;
+        
+        item.addEventListener('click', () => {
+          searchInput.value = loc;
+          showResults(loc);
+          suggestionsBox.classList.add('hidden');
+        });
+        
+        suggestionsBox.appendChild(item);
+      });
+    }
+    
+    initSuggestions();
+
+    searchInput.addEventListener('focus', () => {
+      suggestionsBox.classList.remove('hidden');
+    });
+
+    searchInput.addEventListener('blur', () => {
+      setTimeout(() => {
+        suggestionsBox.classList.add('hidden');
+      }, 200);
+    });
+
+    // Element SDK initialization
+    async function onConfigChange(config) {
+      const titleEl = document.getElementById('site-title');
+      const searchInputEl = document.getElementById('search-input');
+      
+      if (titleEl) {
+        titleEl.textContent = config.site_title || defaultConfig.site_title;
+      }
+      if (searchInputEl) {
+        searchInputEl.placeholder = config.search_placeholder || defaultConfig.search_placeholder;
+      }
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.card_color || defaultConfig.card_color,
+              set: (value) => {
+                config.card_color = value;
+                window.elementSdk.setConfig({ card_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["site_title", config.site_title || defaultConfig.site_title],
+          ["search_placeholder", config.search_placeholder || defaultConfig.search_placeholder]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c13ffced485d330',t:'MTc2ODk2OTAxOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
